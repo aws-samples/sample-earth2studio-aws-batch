@@ -1,0 +1,65 @@
+# CDK output
+cdk.out/
+.cdk.staging/
+cdk-integ.out/
+
+# Node.js
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# TypeScript
+*.js
+*.d.ts
+!jest.config.js
+!cdk.json
+
+# Compiled output
+dist/
+build/
+out/
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Configuration files (contains user-specific settings)
+config/config.yaml
+
+# CDK context and build artifacts
+cdk/cdk.context.json
+cdk/dist/
+
+# Sensitive data patterns
+**/726556303455*
+**/*@amazon.com*
+**/*drmahes*
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Build artifacts
+cdk/earth2studio-batch-cdk@1.0.0
+cdk/tsc

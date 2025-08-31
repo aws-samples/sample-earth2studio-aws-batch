@@ -1,0 +1,21 @@
+{
+  "name": "earth2studio-batch-cdk",
+  "version": "1.0.0",
+  "description": "Earth2Studio AWS Batch Infrastructure",
+  "main": "bin/app.js",
+  "scripts": {
+    "build": "tsc",
+    "cdk": "cdk"
+  },
+  "dependencies": {
+    "@types/js-yaml": "4.0.9",
+    "aws-cdk": "2.1016.1",
+    "aws-cdk-lib": "2.87.0",
+    "constructs": "10.0.0",
+    "js-yaml": "4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.21",
+    "typescript": "5.1.3"
+  }
+}

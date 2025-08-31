@@ -1,0 +1,35 @@
+FROM python:3.9-slim
+
+# Install required packages
+RUN apt-get update && \
+    apt-get install -y \
+    curl \
+    unzip \
+    jq \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install AWS CLI
+RUN curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip" && \
+    unzip awscliv2.zip && \
+    ./aws/install && \
+    rm -rf aws awscliv2.zip
+
+# Install Python dependencies
+RUN pip install --no-cache-dir \
+    boto3 \
+    python-dateutil \
+    matplotlib \
+    numpy \
+    pandas
+
+# Create app directory
+WORKDIR /app
+
+# Copy aggregate script only (date preparation handled by Lambda)
+COPY run_earth2_aggregate_script.sh /app/
+
+# Make script executable
+RUN chmod +x /app/run_earth2_aggregate_script.sh
+
+# Set default command
+CMD ["bash"]

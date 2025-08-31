@@ -1,0 +1,43 @@
+# Phase 1: Switch to PyTorch base image and remove inefficient multi-stage
+FROM nvcr.io/nvidia/pytorch:25.01-py3
+
+# Install system dependencies
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends git s3fs fuse curl gnupg && \
+    curl -fsSL https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2004/x86_64/cuda-keyring_1.0-1_all.deb -o cuda-keyring.deb && \
+    dpkg -i cuda-keyring.deb && \
+    apt-get update && \
+    apt-get install -y datacenter-gpu-manager && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
+# Install uv first for faster package management
+RUN pip install --no-cache-dir uv
+
+# Install Python packages using uv for speed
+RUN uv pip install --system --break-system-packages awscli boto3 && \
+    # uv pip install --system --break-system-packages "makani[all] @ git+https://github.com/NVIDIA/modulus-makani.git@v0.1.1" && \
+    uv pip install --system --break-system-packages "earth2studio@git+https://github.com/NVIDIA/earth2studio.git@0.8.0" && \
+    uv pip install --system --break-system-packages "earth2studio[sfno,dlesym,dlwp]" && \
+    uv pip install --system --break-system-packages cartopy psutil
+
+
+# Create directories and links
+RUN mkdir -p /workspace/outputs && \
+    mkdir -p /workspace/earth2studio-project && \
+    ln -s /workspace/outputs /workspace/earth2studio-project/outputs && \
+    mkdir -p /workspace/earth2studio-project/s3-mount
+
+# Create the wrapper script
+WORKDIR /workspace/earth2studio-project
+
+# Copy wrapper script
+COPY run_wrapper.sh /workspace/earth2studio-project/run_wrapper.sh
+RUN chmod +x /workspace/earth2studio-project/run_wrapper.sh
+
+# Set environment variables
+ENV NGC_CLI_ORG=no-org
+ENV NGC_CLI_TEAM=no-team
+
+# Default command
+CMD ["/bin/bash"]
